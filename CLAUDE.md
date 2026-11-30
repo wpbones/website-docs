@@ -28,8 +28,7 @@ full suite (typegen, oxfmt check, lint, typecheck, jest).
 
 Since 2026-11-26 the site runs on the docs engine of
 `next-app-mantine-docs-template` (the sibling in the Mantine Extensions
-workspace, v1.0.6 plus its PR gfazioli/next-app-mantine-docs-template#9 until
-that is merged), copied in, not installed: removing `nextra` and
+workspace, its main at 048c10c), copied in, not installed: removing `nextra` and
 `nextra-theme-docs` also removed `zod`. The same engine runs the Mantine
 Extensions Hub and Amiga Assembly Library; the template's `CLAUDE.md`
 describes how it works.
