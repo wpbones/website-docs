@@ -8,7 +8,10 @@ import { Callout } from '@/components/docs'
 
 WP Bones v2 uses **yarn** and a single set of `wp-scripts`-backed commands. Adding a new app or
 widget no longer requires editing this file — [`webpack.config.js`](/docs/core-plugin-files/webpack-config)
-auto-discovers everything under `resources/assets/`.
+auto-discovers everything under `resources/assets/`. This is the base boilerplate's `package.json` at
+3.5.0; a plugin migrated with [`php bones migrate:to-v2`](/docs/bones-console/bones-console) gets the
+same scripts and devDependencies, except the ESLint ones and the `--no-error-on-unmatched-pattern`
+flag (see the second callout below); the `dependencies` are the ones the boilerplate's own code imports.
 
 ```json copy filename="package.json" {4-18}
 {
@@ -81,6 +84,8 @@ Its `test-unit-js` runs Vitest, so `test` and `test:watch` call `test-unit-jest`
 WordPress Jest preset and the Babel transform as devDependencies (`jest.config.js` names the last
 two). `yarn lint` runs ESLint 10, which reads only a flat `eslint.config.*`: the boilerplates ship an
 `eslint.config.cjs` with the WordPress rules, and `eslint-plugin-jest` for the test files.
+`migrate:to-v2` does not create that file: without an `eslint.config.*`, `yarn lint` uses
+`@wordpress/scripts`' own config, which applies Vitest's rules to test files.
 </Callout>
 
 ## Adding dependencies
