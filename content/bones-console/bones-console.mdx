@@ -451,12 +451,20 @@ The command removes `gulpfile.js` and `package-lock.json`, creates
 `webpack.config.js`, `tsconfig.json`, `.prettierrc`, `.prettierignore` and `jest.config.js`
 from the framework stubs, rewrites `package.json` scripts to the unified
 `dev/build/test/format/lint` block, drops gulp-era devDependencies, and
-installs the v2 set (`@wordpress/scripts ^31`, `typescript`, `glob`,
-`less-loader`, `webpack-remove-empty-scripts`, `@types/react*`, and `prettier`
-as `wp-prettier`). Your `resources/assets/` tree is left untouched — your code is preserved.
+installs the v2 set (`@wordpress/scripts ^37`, `typescript`, `glob`,
+`less-loader`, `webpack-remove-empty-scripts`, `@types/react*`, Jest 30 with the
+WordPress preset and the Babel transform, and `prettier` as `wp-prettier`). Your `resources/assets/` tree is left untouched — your code is preserved.
 
 <Callout type="info">
 Since `v2.1.0` the migrated `format:check` is `prettier --check`, and it writes nothing. Up to `v2.0.12` it was `wp-scripts format --check`, and `wp-scripts format` ignores `--check`: the "check" reformatted the plugin, compiled bundles included, and exited 0. The new `.prettierignore` also keeps `format` away from `public/`.
+</Callout>
+
+<Callout type="info">
+Since `v3.5.0` the migration writes the `@wordpress/scripts` 37 toolchain, and `test` runs Jest through
+`test-unit-jest` (37's `test-unit-js` runs Vitest). A `jest.config.js` an earlier migration wrote is
+replaced when you never touched it, and kept with a warning when you did. Two things are left to you,
+and the command lists them under "Review manually": Node 22.22.2+, 24.15+ or 26+, and, if you have
+JavaScript tests, `eslint-plugin-jest` with its override, since 37 lints test files with Vitest's rules.
 </Callout>
 
 After migration, run:

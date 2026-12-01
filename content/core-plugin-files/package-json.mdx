@@ -10,18 +10,18 @@ WP Bones v2 uses **yarn** and a single set of `wp-scripts`-backed commands. Addi
 widget no longer requires editing this file — [`webpack.config.js`](/docs/core-plugin-files/webpack-config)
 auto-discovers everything under `resources/assets/`.
 
-```json copy filename="package.json" {4-16}
+```json copy filename="package.json" {4-18}
 {
   "name": "@wpbones/wpkirk",
-  "version": "2.0.0",
+  "version": "3.5.0",
   "scripts": {
     "dev": "wp-scripts start",
     "build": "wp-scripts build",
-    "test": "wp-scripts test-unit-js",
-    "test:watch": "wp-scripts test-unit-js --watch",
+    "test": "wp-scripts test-unit-jest",
+    "test:watch": "wp-scripts test-unit-jest --watch",
     "format": "wp-scripts format",
     "format:check": "prettier --check --ignore-path .prettierignore \"**/*.{js,jsx,json,ts,tsx,yml,yaml}\"",
-    "lint": "wp-scripts lint-js resources/",
+    "lint": "wp-scripts lint-js resources/ --no-error-on-unmatched-pattern",
     "lint:style": "wp-scripts lint-style 'resources/**/*.{css,scss}'",
     "check-engines": "wp-scripts check-engines",
     "check-licenses": "wp-scripts check-licenses",
@@ -32,16 +32,27 @@ auto-discovers everything under `resources/assets/`.
   "license": "MIT",
   "author": "Giovambattista Fazioli <wpbones.info@gmail.com>",
   "devDependencies": {
+    "@babel/core": "^7.29.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
-    "@wordpress/jest-preset-default": "^12.44.0",
-    "@wordpress/scripts": "^31.7.0",
-    "glob": "^11.0.0",
+    "@wordpress/babel-preset-default": "^8.55.0",
+    "@wordpress/eslint-plugin": "^28.2.0",
+    "@wordpress/jest-preset-default": "^14.2.0",
+    "@wordpress/scripts": "^37.2.0",
+    "babel-jest": "^30.5.0",
+    "eslint-plugin-jest": "^29.17.2",
+    "glob": "^13.0.7",
+    "jest": "^30.5.0",
+    "jest-environment-jsdom": "^30.5.0",
     "less": "^4.6.4",
     "less-loader": "^12.2.0",
-    "prettier": "npm:wp-prettier@3.0.3",
+    "prettier": "npm:wp-prettier@^3.9.6",
     "typescript": "^5.9.3",
     "webpack-remove-empty-scripts": "^1.1.0"
+  },
+  "dependencies": {
+    "@wordpress/element": "^10.2.0",
+    "@wordpress/i18n": "^7.2.0"
   }
 }
 ```
@@ -52,7 +63,7 @@ auto-discovers everything under `resources/assets/`.
 |---------|--------------|
 | `yarn dev` | Webpack in watch mode, rebuilds on every change in `resources/assets/` |
 | `yarn build` | One-shot production build into `public/` |
-| `yarn test` | Runs Jest via `wp-scripts test-unit-js` on files under `__tests__/` |
+| `yarn test` | Runs Jest via `wp-scripts test-unit-jest` on files under `__tests__/` and on `*.test.*` / `*.spec.*` files |
 | `yarn test:watch` | Same as above, watch mode |
 | `yarn format` | Prettier over the plugin's JS, TS, JSON and YAML, except what `.prettierignore` lists: `public/` and `build/`, `vendor/`, `composer.json` and `composer.lock`, and the translation JSON in `languages/` |
 | `yarn format:check` | The same files, checked: exits 1 where `yarn format` would change something, and writes nothing |
@@ -62,6 +73,14 @@ auto-discovers everything under `resources/assets/`.
 <Callout type="info">
 The scripts above are identical in every WP Bones v2 plugin and every boilerplate template. Once
 you know one, you know them all.
+</Callout>
+
+<Callout type="info">
+Since `v3.5.0` the toolchain is `@wordpress/scripts` 37, which needs Node 22.22.2+, 24.15+ or 26+.
+Its `test-unit-js` runs Vitest, so `test` and `test:watch` call `test-unit-jest`, with Jest 30, the
+WordPress Jest preset and the Babel transform as devDependencies (`jest.config.js` names the last
+two). `yarn lint` runs ESLint 10, which reads only a flat `eslint.config.*`: the boilerplates ship an
+`eslint.config.cjs` with the WordPress rules, and `eslint-plugin-jest` for the test files.
 </Callout>
 
 ## Adding dependencies
